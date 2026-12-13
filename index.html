@@ -5,228 +5,342 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thinix — pluginy Minecraft na zamówienie</title>
 <meta name="description" content="Pluginy Minecraft na zamówienie. Paper i Spigot 1.8–1.21+. Darmowa wycena, małe pluginy w 1–3 dni, 7 dni darmowych poprawek.">
+<meta name="theme-color" content="#140b1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23b36b00'/%3E%3Crect width='13' height='13' fill='%23ffaa00'/%3E%3Crect width='13' height='3' fill='%23ffd36b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --bg:#0d0f13;--bg2:#12151b;--card:#171b22;--line:#252b36;
-  --text:#e8ecf2;--muted:#9aa3b2;--green:#5ee87d;--green-d:#2fb150;--gold:#f5c542;
-  --discord:#5865f2;--discord-d:#3c45c9;--yt:#ff3d3d;
-  --r:14px;
+  --void:#140b1f;--panel:#1d1030;--line:#33204f;
+  --ink:#efe9f7;--mute:#b6adc7;
+  --gold:#ffaa00;--aqua:#55ffff;--green:#55ff55;--red:#ff5555;--pink:#ff55ff;--yellow:#ffff55;
+  --purple:#5b2cff;--purple-d:#2a0a85;--dc:#5865f2;
+  --pixel:"Pixelify Sans",ui-monospace,monospace;
+  --body:"Onest",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--void);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 15% -10%,rgba(91,44,255,.22),transparent 60%),radial-gradient(700px 400px at 100% 35%,rgba(255,170,0,.06),transparent 60%)}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.px{font-family:"Press Start 2P",monospace;letter-spacing:.5px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 
-nav{position:sticky;top:0;z-index:10;background:rgba(13,15,19,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:12px;font-size:14px}
-.logo i{width:22px;height:22px;background:var(--green);box-shadow:inset -4px -4px 0 var(--green-d),inset 4px 4px 0 #8ff5a5;display:block}
-nav ul{display:flex;align-items:center;gap:22px;list-style:none;font-size:14px;color:var(--muted)}
-nav ul a:hover{color:var(--text)}
-nav .btn{padding:9px 16px;font-size:14px}
-@media(max-width:640px){nav ul li:not(:last-child){display:none}}
+/* kolory czatu Minecrafta */
+.c-f{color:#fff;text-shadow:.1em .1em 0 #3f3f3f}
+.c-7{color:#aaa;text-shadow:.1em .1em 0 #2a2a2a}
+.c-6{color:var(--gold);text-shadow:.1em .1em 0 #3f2a00}
+.c-e{color:var(--yellow);text-shadow:.1em .1em 0 #3f3f15}
+.c-c{color:var(--red);text-shadow:.1em .1em 0 #3f1515}
+.c-a{color:var(--green);text-shadow:.1em .1em 0 #153f15}
+.c-b{color:var(--aqua);text-shadow:.1em .1em 0 #153f3f}
+.c-d{color:var(--pink);text-shadow:.1em .1em 0 #3f153f}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--text);font-family:inherit;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.main{background:var(--green);border-color:var(--green);color:#06210f;box-shadow:0 4px 0 var(--green-d)}
-.btn.main:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green-d)}
-.btn.dc{background:var(--discord);border-color:var(--discord);color:#fff;box-shadow:0 4px 0 var(--discord-d)}
-.btn.dc:active{transform:translateY(2px);box-shadow:0 2px 0 var(--discord-d)}
-.btn.yt{border-color:rgba(255,61,61,.45)}
-.btn.yt b{color:var(--yt)}
+/* przyciski w stylu Minecrafta */
+.mcbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--pixel);font-weight:600;font-size:19px;line-height:1;padding:15px 24px;border:2px solid #000;cursor:pointer;
+  color:#fff;text-shadow:.1em .1em 0 #3f3f3f;background:#757575;box-shadow:inset 3px 3px 0 #a9a9a9,inset -3px -3px 0 #4a4a4a;transition:transform .08s}
+.mcbtn:hover{border-color:#fff}
+.mcbtn:active{transform:translateY(2px);box-shadow:inset -3px -3px 0 #a9a9a9,inset 3px 3px 0 #4a4a4a}
+.mcbtn.gold{background:#f0a000;color:#241400;text-shadow:1px 1px 0 rgba(255,255,255,.35);box-shadow:inset 3px 3px 0 #ffd060,inset -3px -3px 0 #a86a00}
+.mcbtn.gold:active{box-shadow:inset -3px -3px 0 #ffd060,inset 3px 3px 0 #a86a00}
+.mcbtn.dc{background:var(--dc);text-shadow:.1em .1em 0 #1c2266;box-shadow:inset 3px 3px 0 #8f99ff,inset -3px -3px 0 #3a44b8}
+.mcbtn.dc:active{box-shadow:inset -3px -3px 0 #8f99ff,inset 3px 3px 0 #3a44b8}
+.mcbtn .yt{color:var(--red);text-shadow:.1em .1em 0 #3f1515}
 
-.hero{padding:90px 0 70px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(94,232,125,.13),transparent)}
-.tag{display:inline-block;font-size:10px;color:var(--green);border:1px solid rgba(94,232,125,.35);padding:8px 12px;border-radius:6px;margin-bottom:26px;line-height:1.6}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.1;font-weight:800;letter-spacing:-1.5px;margin-bottom:18px}
-h1 span{color:var(--green)}
-.hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 32px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.perks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-.perks div{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;color:var(--muted)}
-.perks b{color:var(--text)}
+/* slot ekwipunku */
+.slot{width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:22px;line-height:1;background:#8b8b8b;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff;position:relative;overflow:hidden}
+.slot.glint::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(170,80,255,.6) 45%,rgba(255,150,255,.4) 52%,transparent 66%);background-size:260% 100%;animation:glint 3.4s linear infinite;mix-blend-mode:screen}
+@keyframes glint{from{background-position:160% 0}to{background-position:-110% 0}}
 
-section{padding:70px 0}
-.head{margin-bottom:34px}
-.head .px{font-size:10px;color:var(--green);display:block;margin-bottom:14px}
-h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.2}
-.head p{color:var(--muted);margin-top:8px;max-width:620px}
+/* tooltip przedmiotu */
+.tip{padding:3px;background:linear-gradient(180deg,#6a3cff,#2a0a85);
+  clip-path:polygon(3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px),0 3px,3px 3px)}
+.tip-in{background:#120420;padding:20px;height:100%}
 
-.video{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+/* nawigacja */
+nav{position:sticky;top:0;z-index:20;background:rgba(20,11,31,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid #000}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--pixel);font-weight:600;font-size:24px;color:#fff;text-shadow:.08em .08em 0 var(--purple-d)}
+.logo i{width:22px;height:22px;background:var(--gold);box-shadow:inset -4px -4px 0 #b36b00,inset 4px 4px 0 #ffd36b;border:2px solid #000}
+nav ul{display:flex;align-items:center;gap:26px;list-style:none;font-size:15px;color:var(--mute)}
+nav ul a:not(.mcbtn):hover{color:#fff}
+nav .mcbtn{font-size:16px;padding:10px 16px}
+@media(max-width:680px){nav ul li:not(:last-child){display:none}}
+
+/* hero */
+.hero{padding:56px 0 88px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:52px;align-items:center}
+@media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+h1{font-family:var(--pixel);font-weight:700;font-size:clamp(40px,5.4vw,66px);line-height:1.04;color:#fff;text-shadow:.06em .06em 0 var(--purple)}
+.hero .lead{font-size:18px;color:var(--mute);max-width:46ch;margin:22px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{list-style:none;margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:15px;color:var(--mute)}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:8px;height:8px;flex:none;background:var(--gold);box-shadow:2px 2px 0 #6b4300}
+.facts b{color:#fff;font-weight:600}
+@media(max-width:420px){.facts{grid-template-columns:1fr}}
+
+/* scena z gry */
+.scene{position:relative;aspect-ratio:16/10;border:4px solid #000;background:#160b33;overflow:hidden;container-type:inline-size;
+  box-shadow:0 0 0 4px #2d1a4d,0 40px 90px -40px rgba(91,44,255,.7)}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.hud{position:absolute;inset:0;font-family:var(--pixel);pointer-events:none}
+.mctitle{position:absolute;left:0;right:0;top:18%;text-align:center;opacity:0;transform:scale(.96);transition:opacity .35s,transform .35s}
+.mctitle.on{opacity:1;transform:none}
+.mctitle .t{font-size:clamp(20px,7.2cqi,48px);font-weight:700}
+.mctitle .s{font-size:clamp(11px,3.1cqi,20px);margin-top:.35em}
+.chat{position:absolute;left:2cqi;bottom:17cqi;width:64cqi;font-size:clamp(9px,2.9cqi,18px);display:flex;flex-direction:column;align-items:flex-start}
+.chat .line{background:rgba(0,0,0,.5);padding:.12em .45em;line-height:1.4;width:100%;animation:pop .18s ease-out}
+.chat .line.gone{opacity:0;transition:opacity .45s}
+@keyframes pop{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+.actionbar{position:absolute;left:0;right:0;bottom:10.5cqi;text-align:center;font-size:clamp(9px,2.9cqi,18px);opacity:0;transition:opacity .25s}
+.actionbar.on{opacity:1}
+.hotbar{position:absolute;bottom:2cqi;left:50%;transform:translateX(-50%);display:flex;border:.4cqi solid #000;background:rgba(40,40,40,.55)}
+.hotbar span{width:6.2cqi;height:6.2cqi;display:grid;place-items:center;font-size:3.4cqi;line-height:1;box-shadow:inset 0 0 0 .3cqi rgba(160,160,160,.55)}
+.hotbar span.sel{box-shadow:inset 0 0 0 .5cqi #fff}
+.chatin{position:absolute;left:1cqi;right:1cqi;bottom:1cqi;background:rgba(0,0,0,.65);padding:.3em .55em;font-size:clamp(9px,2.9cqi,18px);color:#fff;opacity:0;transition:opacity .15s}
+.chatin.on{opacity:1}
+.chatin i{font-style:normal;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* sekcje */
+section{padding:88px 0}
+h2{font-family:var(--pixel);font-weight:700;font-size:clamp(32px,4.2vw,46px);line-height:1.08;color:#fff;text-shadow:.06em .06em 0 var(--purple-d)}
+.lead{color:var(--mute);font-size:17px;max-width:58ch;margin-top:12px}
+.head{margin-bottom:40px}
+
+/* realizacje */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.items h3{display:flex;align-items:center;gap:14px;font-family:var(--pixel);font-weight:600;font-size:21px;line-height:1.15;margin-bottom:12px}
+.items p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.items .cmd{margin-top:12px;font-family:var(--pixel);font-size:15px;color:#9e94b4}
+
+/* film */
+#film{padding-top:0}
+.film-band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.film-band h3{font-family:var(--pixel);font-weight:600;font-size:26px;color:#fff}
+.film-band p{color:var(--mute);margin-top:4px}
+.video{aspect-ratio:16/9;border:4px solid #000;box-shadow:0 0 0 4px #2d1a4d;margin-bottom:22px}
 .video iframe{width:100%;height:100%;border:0;display:block}
-.video .soon{color:var(--muted);text-align:center;padding:20px}
-.video .soon .px{font-size:12px;color:var(--yt);display:block;margin-bottom:12px}
-.video .soon p{margin-bottom:18px}
-.yt-row{margin-top:16px;display:flex;justify-content:center}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:rgba(94,232,125,.45);transform:translateY(-2px)}
-.card .ic{font-size:26px;margin-bottom:10px;line-height:1}
-.card h3{font-size:16px;margin-bottom:6px}
-.card p{font-size:14px;color:var(--muted)}
+/* cennik */
+.price-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+@media(max-width:900px){.price-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+.promise{list-style:none;margin-top:28px;display:grid;gap:14px}
+.promise li{display:flex;gap:14px;align-items:flex-start}
+.promise .slot{width:38px;height:38px;font-size:18px}
+.promise b{display:block;color:#fff;font-weight:600}
+.promise span{color:var(--mute);font-size:15px}
+.board{background:rgba(0,0,0,.5);border:2px solid #000}
+.board-h{background:rgba(0,0,0,.55);text-align:center;padding:12px;font-family:var(--pixel);font-weight:700;font-size:22px}
+.board ul{list-style:none;padding:6px 0}
+.board li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding:12px 20px}
+.board li+li{border-top:1px solid rgba(255,255,255,.06)}
+.board .n{font-weight:600;color:#fff}
+.board .d{font-size:14px;color:var(--mute)}
+.board .p{grid-column:2;grid-row:1/span 2;align-self:center;font-family:var(--pixel);font-weight:600;font-size:22px;white-space:nowrap}
+.board-f{text-align:center;padding:11px;font-family:var(--pixel);font-size:16px;border-top:1px solid rgba(255,255,255,.08)}
 
-.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.price{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s}
-.price:hover{border-color:rgba(94,232,125,.45)}
-.price .ic{font-size:22px;line-height:1;margin-bottom:10px}
-.price h3{font-size:16px}
-.price .amt{font-size:26px;font-weight:800;margin:8px 0 8px;color:var(--green)}
-.price p{font-size:14px;color:var(--muted)}
-.note{margin-top:18px;padding:16px 18px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:14px}
-.note b{color:var(--text)}
+/* jak zamówić */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative;list-style:none}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:30px;height:4px;background:repeating-linear-gradient(90deg,#4a3470 0 10px,transparent 10px 16px)}
+.mctoast{position:relative;display:flex;align-items:center;gap:12px;background:#212121;border:2px solid #000;box-shadow:inset 0 0 0 2px #5c5c5c;padding:9px 12px;border-radius:4px}
+.mctoast .slot{width:40px;height:40px;font-size:20px}
+.mctoast small{display:block;font-family:var(--pixel);font-size:14px}
+.mctoast b{display:block;font-family:var(--pixel);font-weight:600;font-size:19px;line-height:1.2}
+.steps p{margin-top:14px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
-.step{padding:20px;border-left:3px solid var(--green);background:var(--bg2);border-radius:0 var(--r) var(--r) 0}
-.step::before{counter-increment:s;content:counter(s);font-family:"Press Start 2P",monospace;font-size:12px;color:var(--green);display:block;margin-bottom:10px}
-.step h3{font-size:15px;margin-bottom:4px}
-.step p{font-size:14px;color:var(--muted)}
+/* animacje przy przewijaniu */
+html.js [data-reveal] .ri{opacity:0;transform:translateX(18px);transition:opacity .45s ease-out,transform .45s ease-out;transition-delay:calc(var(--i,0) * 80ms)}
+html.js [data-reveal].toasts .ri{transform:translateX(60px);transition-duration:.5s;transition-delay:calc(var(--i,0) * 220ms)}
+html.js [data-reveal].shown .ri{opacity:1;transform:none}
 
-.order{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
-@media(max-width:800px){.order{grid-template-columns:1fr}}
-form,.contact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.row{grid-template-columns:1fr}}
-.row label,form>label:first-child{margin-top:0}
-.row+label,.row+.row{margin-top:14px}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;font-size:15px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
-textarea{min-height:130px;resize:vertical}
-form .btn{width:100%;margin-top:18px}
-#out{display:none;margin-top:16px;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;color:var(--muted)}
-.contact h3{font-size:18px;margin-bottom:8px}
-.contact p{color:var(--muted);font-size:14px;margin-bottom:16px}
-.contact ol{color:var(--muted);font-size:14px;margin:0 0 18px 18px}
-.contact ol li{margin-bottom:6px}
-.contact ol b{color:var(--text)}
-.contact .btn{width:100%;margin-bottom:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:#06210f;font-weight:700;padding:12px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:calc(100% - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+/* zamówienie */
+.order{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:860px){.order{grid-template-columns:minmax(0,1fr)}}
+.order .tip-in h3{font-family:var(--pixel);font-weight:600;font-size:24px;color:#fff;margin-bottom:14px}
+.order ol{margin:0 0 22px 20px;color:var(--mute);display:grid;gap:8px}
+.order ol b{color:#fff}
+.order .btns{display:grid;gap:12px}
+.book{position:relative;background:#f3e5c3;color:#2b1d0c;padding:30px 30px 26px;border:3px solid #2b1d0c;box-shadow:inset 0 0 0 7px #e5d09f,10px 10px 0 rgba(0,0,0,.4)}
+.book .pg{position:absolute;top:16px;right:22px;font-family:var(--pixel);font-size:14px;color:#6b5330}
+.book h3{font-family:var(--pixel);font-weight:700;font-size:26px;text-align:center;margin-bottom:6px}
+.book label{display:block;font-family:var(--pixel);font-weight:500;font-size:16px;color:#5a4320;margin:16px 0 2px}
+.book input,.book select,.book textarea{width:100%;background:transparent;border:0;border-bottom:2px dashed #b39461;border-radius:0;color:#2b1d0c;font:16px/1.5 var(--body);padding:8px 2px}
+.book select{cursor:pointer}
+.book select option{color:#000;background:#fff}
+.book textarea{min-height:140px;resize:vertical;line-height:28px;padding:2px;border:0;background:repeating-linear-gradient(transparent 0 27px,#d6bf8f 27px 28px)}
+.book input:focus,.book select:focus{outline:none;border-bottom:2px solid var(--purple)}
+.book textarea:focus{outline:none;box-shadow:0 0 0 2px var(--purple)}
+.book ::placeholder{color:#8a734d}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:480px){.book .row{grid-template-columns:1fr;gap:0}.book{padding:28px 20px 22px}}
+.book .mcbtn{width:100%;margin-top:22px}
+#out{display:none;margin-top:16px;white-space:pre-wrap;font-size:14px;background:#ead6a8;border:2px dashed #b39461;padding:12px}
 
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
-footer a{color:var(--text)}
-footer a:hover{color:var(--green)}
+/* powiadomienie */
+.notice{position:fixed;right:16px;bottom:16px;z-index:30;max-width:calc(100% - 32px);transform:translateX(130%);transition:transform .35s ease-out}
+.notice.on{transform:none}
+
+footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot nav{position:static;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;gap:22px}
+.foot a{color:#fff}
+.foot a:hover{color:var(--gold)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="wrap">
-    <a href="#" class="logo px"><i></i>THINIX</a>
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><i></i>Thinix</a>
     <ul>
       <li><a href="#realizacje">Realizacje</a></li>
       <li><a href="#cennik">Cennik</a></li>
-      <li><a href="#jak">Jak to działa</a></li>
-      <li><a href="#zamow" class="btn main">Zamów</a></li>
+      <li><a href="#jak">Jak zamówić</a></li>
+      <li><a href="#zamow" class="mcbtn gold">Zamów</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="tag px">PAPER · SPIGOT · 1.8–1.21+</div>
-    <h1>Pluginy do Minecrafta<br><span>na zamówienie</span></h1>
-    <p>Piszę pluginy pod twój serwer: od małych poprawek po całe systemy, takie jak klany, eventy czy zrzuty.</p>
-    <div class="cta">
-      <a href="#zamow" class="btn main">Zamów plugin</a>
-      <a href="#realizacje" class="btn">Zobacz, co zrobiłem</a>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Pluginy do Minecrafta pisane pod twój serwer</h1>
+      <p class="lead">Bronie, zrzuty, klany, rangi i eventy. Opisujesz pomysł, a ja piszę plugin, testuję go i oddaję gotowy plik .jar. Paper i Spigot, wersje 1.8–1.21+.</p>
+      <div class="cta">
+        <a href="#zamow" class="mcbtn gold">Zamów plugin</a>
+        <a href="#realizacje" class="mcbtn">Zobacz realizacje</a>
+      </div>
+      <ul class="facts">
+        <li><span>od <b>10 zł</b></span></li>
+        <li><span><b>Darmowa</b> wycena</span></li>
+        <li><span>Małe pluginy w <b>1–3 dni</b></span></li>
+        <li><span><b>7 dni</b> darmowych poprawek</span></li>
+      </ul>
     </div>
-    <div class="perks">
-      <div>od <b>10 zł</b></div>
-      <div><b>Darmowa</b> wycena</div>
-      <div>Małe pluginy w <b>1–3 dni</b></div>
-      <div><b>7 dni</b> darmowych poprawek</div>
+
+    <div class="scene" id="scene" aria-label="Animacja: komendy pluginów na czacie Minecrafta" role="img">
+      <canvas id="world" width="192" height="120"></canvas>
+      <div class="hud" aria-hidden="true">
+        <div class="mctitle" id="mcTitle"><div class="t c-6"></div><div class="s c-f"></div></div>
+        <div class="chat" id="chat"></div>
+        <div class="actionbar" id="actionbar"></div>
+        <div class="hotbar"><span class="sel">⚔️</span><span>🛡️</span><span>🏹</span><span>⛏️</span><span>🪓</span><span>🍖</span><span>🧪</span><span>🧱</span><span>📦</span></div>
+        <div class="chatin" id="chatIn"><span id="typed"></span><i>_</i></div>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="film">
-  <div class="wrap">
-    <div class="head">
-      <span class="px">▶ FILM</span>
-      <h2>Pluginy w akcji</h2>
-      <p>Bronie, zrzuty, areny, klany i reszta, nagrane prosto z gry.</p>
-    </div>
-    <div class="video" id="video"></div>
-    <div class="yt-row" id="yt-row"><a class="btn yt yt-link" target="_blank" rel="noopener"><b>▶</b> Kanał na YouTube</a></div>
-  </div>
-</section>
-
 <section id="realizacje">
   <div class="wrap">
     <div class="head">
-      <span class="px">REALIZACJE</span>
       <h2>Co już zrobiłem</h2>
-      <p>Wszystko poniżej działa na serwerze. Mogę zrobić coś podobnego albo zupełnie nowego, pod twoje pomysły.</p>
+      <p class="lead">Wszystko poniżej działa na serwerze. Zrobię coś podobnego albo zupełnie nowego, pod twój pomysł.</p>
     </div>
-    <div class="grid">
-      <div class="card"><div class="ic">⚔️</div><h3>Customowe bronie</h3><p>Bronie z własnymi teksturami i umiejętnościami. Gracz tworzy je przy posągu, mając wymagane przedmioty.</p></div>
-      <div class="card"><div class="ic">📦</div><h3>Zrzuty z łupami</h3><p>Skrzynie spadające co jakiś czas na mapie, z bossbarem, koordynatami i odliczaniem. Działają też w Endzie.</p></div>
-      <div class="card"><div class="ic">🛡️</div><h3>Klany i wojny</h3><p>Klany z tagiem, czatem i własną działką. Lider może wyzwać inny klan na wojnę.</p></div>
-      <div class="card"><div class="ic">👑</div><h3>Rangi</h3><p>Rangi z gradientem w TAB-ie, na czacie i nad głową. Każda ranga ma swoje kity i komendy.</p></div>
-      <div class="card"><div class="ic">🏟️</div><h3>Areny PvP</h3><p>Na arenie nie da się niszczyć bloków, a postawione pajęczyny, woda i lawa same znikają.</p></div>
-      <div class="card"><div class="ic">💀</div><h3>Antylogout</h3><p>Tryb walki z licznikiem nad hotbarem. Wyjście z serwera w trakcie walki kończy się śmiercią.</p></div>
-      <div class="card"><div class="ic">🧱</div><h3>Strefy i border</h3><p>Strefy bez obrażeń, PvP i mobów. Border stały albo kurczący się, z ostrzeżeniami i timerem.</p></div>
-      <div class="card"><div class="ic">💰</div><h3>Ekonomia</h3><p>Saldo, przelewy, dom aukcyjny, wymiana między graczami i zarabianie na łowieniu ryb.</p></div>
-      <div class="card"><div class="ic">🧭</div><h3>Teleporty</h3><p>Domy z limitem zależnym od rangi, /tpa, losowy teleport, warpy i spawn, wszystko z efektami.</p></div>
-      <div class="card"><div class="ic">💎</div><h3>Główki i sety</h3><p>Ukryte główki do znalezienia na mapie. Kto zbierze wszystkie, odbiera specjalny set.</p></div>
-      <div class="card"><div class="ic">📖</div><h3>Spawn i interfejs</h3><p>Wieśniacy-przyciski, napisy w powietrzu, powitanie na ekranie, scoreboard i /help w formie książki.</p></div>
-      <div class="card"><div class="ic">🚨</div><h3>Moderacja</h3><p>Zgłoszenia graczy, sprawdzanie na cheaty w strefie kontrolnej i ukrywanie komend przed graczami.</p></div>
+    <div class="items">
+      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot glint">⚔️</span>Customowe bronie</h3><p>Bronie z własnymi teksturami i umiejętnościami. Gracz tworzy je przy posągu, mając wymagane przedmioty.</p></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot">📦</span>Zrzuty z łupami</h3><p>Skrzynie spadające co jakiś czas na mapie, z bossbarem, koordynatami i odliczaniem. Działają też w Endzie.</p><div class="cmd">/zrzut</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot">🛡️</span>Klany i wojny</h3><p>Klany z tagiem, czatem i własną działką. Lider może wyzwać inny klan na wojnę.</p><div class="cmd">/klan  /kc  /wojnaklanowa</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">👑</span>Rangi</h3><p>Rangi z gradientem w TAB-ie, na czacie i nad głową. Każda ranga ma swoje kity i komendy.</p><div class="cmd">/rangi  /kit</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">🏟️</span>Areny PvP</h3><p>Na arenie nie da się niszczyć bloków, a postawione pajęczyny, woda i lawa same znikają.</p></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">💰</span>Ekonomia</h3><p>Saldo, przelewy, dom aukcyjny, wymiana między graczami i zarabianie na łowieniu ryb.</p><div class="cmd">/saldo  /pay  /ah  /trade</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">💎</span>Główki i sety</h3><p>Ukryte główki do znalezienia na mapie. Kto zbierze wszystkie, odbiera specjalny set.</p><div class="cmd">/glowki</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">💀</span>Antylogout</h3><p>Tryb walki z licznikiem nad hotbarem. Wyjście z serwera w trakcie walki kończy się śmiercią.</p><div class="cmd">Jesteś w PVP: 15s</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">🧱</span>Strefy i border</h3><p>Strefy bez obrażeń, PvP i mobów. Border stały albo kurczący się, z ostrzeżeniami i timerem.</p><div class="cmd">/border</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">🧭</span>Teleporty</h3><p>Domy z limitem zależnym od rangi, losowy teleport, warpy i spawn, wszystko z efektami.</p><div class="cmd">/home  /tpa  /rtp  /warp</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-f"><span class="slot">📖</span>Spawn i interfejs</h3><p>Wieśniacy-przyciski, napisy w powietrzu, powitanie na ekranie, scoreboard i pomoc w formie książki.</p><div class="cmd">/help</div></div></div>
+      <div class="tip"><div class="tip-in"><h3 class="c-f"><span class="slot">🚨</span>Moderacja</h3><p>Zgłoszenia graczy, sprawdzanie na cheaty w strefie kontrolnej i ukrywanie komend przed graczami.</p><div class="cmd">/report  /sprawdz</div></div></div>
     </div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap">
+    <div id="video"></div>
+    <div class="tip"><div class="tip-in film-band">
+      <div><h3>Zobacz pluginy w akcji</h3><p>Filmy z pluginami wrzucam na kanał YouTube.</p></div>
+      <a class="mcbtn yt-link" target="_blank" rel="noopener"><span class="yt">▶</span> Otwórz kanał</a>
+    </div></div>
   </div>
 </section>
 
 <section id="cennik">
-  <div class="wrap">
-    <div class="head">
-      <span class="px">CENNIK</span>
-      <h2>Ile to kosztuje</h2>
-      <p>Ceny są orientacyjne. Dokładną kwotę i termin podam po darmowej wycenie.</p>
+  <div class="wrap price-grid">
+    <div>
+      <h2>Cennik</h2>
+      <p class="lead">Ceny są orientacyjne. Dokładną kwotę i termin podam po darmowej wycenie.</p>
+      <ul class="promise">
+        <li><span class="slot">💬</span><div><b>Darmowa wycena</b><span>Najpierw cena i termin, potem start.</span></div></li>
+        <li><span class="slot">⏱️</span><div><b>Małe pluginy w 1–3 dni</b><span>Większe systemy w terminie, który ustalimy.</span></div></li>
+        <li><span class="slot">🔧</span><div><b>7 dni darmowych poprawek</b><span>Liczone od oddania pluginu.</span></div></li>
+      </ul>
     </div>
-    <div class="prices">
-      <div class="price"><div class="ic">🔧</div><h3>Drobne poprawki</h3><div class="amt">10–15 zł</div><p>Niewielkie naprawy i zmiany.</p></div>
-      <div class="price"><div class="ic">⌨️</div><h3>Komendy i proste GUI</h3><div class="amt">15–35 zł</div><p>Pojedyncze komendy, menu i proste akcje.</p></div>
-      <div class="price"><div class="ic">🎮</div><h3>Eventy i minigry</h3><div class="amt">45–90 zł</div><p>Niewielkie tryby i wydarzenia.</p></div>
-      <div class="price"><div class="ic">📦</div><h3>Skrzynie i zrzuty</h3><div class="amt">55–110 zł</div><p>Nagrody, klucze i dropy.</p></div>
-      <div class="price"><div class="ic">🏆</div><h3>Osiągnięcia i questy</h3><div class="amt">70–135 zł</div><p>Cele, postępy i nagrody.</p></div>
-      <div class="price"><div class="ic">⚙️</div><h3>Custom mechaniki</h3><div class="amt">90–180 zł</div><p>Na przykład lifesteal albo autorskie systemy.</p></div>
-      <div class="price"><div class="ic">🛡️</div><h3>Klany i gildie</h3><div class="amt">135–270 zł</div><p>Drużyny, role i rozwój klanów.</p></div>
+    <div class="board" data-reveal>
+      <div class="board-h c-6">Cennik usług</div>
+      <ul>
+        <li class="ri"><span class="n">Drobne poprawki</span><span class="d">Niewielkie naprawy i zmiany.</span><span class="p c-c">10–15 zł</span></li>
+        <li class="ri"><span class="n">Komendy i proste GUI</span><span class="d">Pojedyncze komendy, menu i proste akcje.</span><span class="p c-c">15–35 zł</span></li>
+        <li class="ri"><span class="n">Eventy i minigry</span><span class="d">Niewielkie tryby i wydarzenia.</span><span class="p c-c">45–90 zł</span></li>
+        <li class="ri"><span class="n">Skrzynie i zrzuty</span><span class="d">Nagrody, klucze i dropy.</span><span class="p c-c">55–110 zł</span></li>
+        <li class="ri"><span class="n">Osiągnięcia i questy</span><span class="d">Cele, postępy i nagrody.</span><span class="p c-c">70–135 zł</span></li>
+        <li class="ri"><span class="n">Custom mechaniki</span><span class="d">Na przykład lifesteal albo autorskie systemy.</span><span class="p c-c">90–180 zł</span></li>
+        <li class="ri"><span class="n">Klany i gildie</span><span class="d">Drużyny, role i rozwój klanów.</span><span class="p c-c">135–270 zł</span></li>
+      </ul>
+      <div class="board-f c-e">thinixpl.github.io</div>
     </div>
-    <div class="note">Każde zlecenie to <b>darmowa wycena</b> przed startem i <b>7 dni darmowych poprawek</b> po oddaniu.</div>
   </div>
 </section>
 
 <section id="jak">
   <div class="wrap">
     <div class="head">
-      <span class="px">JAK TO DZIAŁA</span>
-      <h2>Od pomysłu do pluginu</h2>
+      <h2>Jak wygląda zamówienie</h2>
     </div>
-    <div class="steps">
-      <div class="step"><h3>Opisujesz</h3><p>Na Discordzie w zakładce Usługi piszesz, czego potrzebujesz i na jakiej wersji jest serwer.</p></div>
-      <div class="step"><h3>Wycena</h3><p>Dostajesz cenę i termin. Za wycenę nic nie płacisz.</p></div>
-      <div class="step"><h3>Robię i testuję</h3><p>Piszę plugin i sprawdzam go na serwerze testowym.</p></div>
-      <div class="step"><h3>Odbierasz</h3><p>Dostajesz gotowy plik .jar i 7 dni darmowych poprawek.</p></div>
-    </div>
+    <ol class="steps toasts" data-reveal>
+      <li class="ri"><div class="mctoast"><span class="slot">📝</span><div><small class="c-e">Krok 1</small><b class="c-f">Opisujesz</b></div></div><p>Na Discordzie w zakładce Usługi piszesz, czego potrzebujesz i na jakiej wersji jest serwer.</p></li>
+      <li class="ri"><div class="mctoast"><span class="slot">💬</span><div><small class="c-e">Krok 2</small><b class="c-f">Wycena</b></div></div><p>Dostajesz cenę i termin. Za wycenę nic nie płacisz.</p></li>
+      <li class="ri"><div class="mctoast"><span class="slot">🔨</span><div><small class="c-e">Krok 3</small><b class="c-f">Robię i testuję</b></div></div><p>Piszę plugin i sprawdzam go na serwerze testowym.</p></li>
+      <li class="ri"><div class="mctoast"><span class="slot">📦</span><div><small class="c-e">Krok 4</small><b class="c-f">Odbierasz</b></div></div><p>Dostajesz gotowy plik .jar i 7 dni darmowych poprawek.</p></li>
+    </ol>
   </div>
 </section>
 
 <section id="zamow">
   <div class="wrap">
     <div class="head">
-      <span class="px">ZAMÓW</span>
-      <h2>Opisz, czego potrzebujesz</h2>
-      <p>Zamówienia składasz na moim Discordzie w zakładce Usługi. Formularz poniżej przygotuje ci gotową wiadomość do wklejenia.</p>
+      <h2>Zamów plugin</h2>
+      <p class="lead">Zamówienia przyjmuję na Discordzie, w zakładce Usługi. Opis możesz przygotować w książce obok i od razu go tam wkleić.</p>
     </div>
     <div class="order">
-      <form id="form">
+      <div class="tip"><div class="tip-in">
+        <h3>Zamów na Discordzie</h3>
+        <ol>
+          <li>Dołącz na serwer Discord.</li>
+          <li>Otwórz zakładkę <b>Usługi</b>.</li>
+          <li>Złóż zamówienie i wklej opis z książki.</li>
+        </ol>
+        <div class="btns">
+          <a class="mcbtn dc dc-link" target="_blank" rel="noopener">Dołącz na Discord</a>
+          <a class="mcbtn yt-link" target="_blank" rel="noopener"><span class="yt">▶</span> Kanał na YouTube</a>
+        </div>
+      </div></div>
+
+      <form class="book" id="form">
+        <span class="pg">Strona 1 z 1</span>
+        <h3>Zamówienie</h3>
         <div class="row">
-          <div><label for="f-nick">Twój nick / Discord</label><input id="f-nick" required placeholder="np. steve123"></div>
+          <div><label for="f-nick">Twój nick na Discordzie</label><input id="f-nick" required placeholder="np. steve123"></div>
           <div><label for="f-type">Co potrzebujesz</label>
             <select id="f-type">
               <option>Drobne poprawki</option>
@@ -246,60 +360,254 @@ footer a:hover{color:var(--green)}
         </div>
         <label for="f-desc">Opis pluginu</label>
         <textarea id="f-desc" required placeholder="Co ma robić plugin, jakie komendy, jak ma wyglądać..."></textarea>
-        <button class="btn main" type="submit">Skopiuj zamówienie</button>
+        <button class="mcbtn" type="submit">Skopiuj zamówienie</button>
         <div id="out"></div>
       </form>
-      <div class="contact">
-        <h3>Zamów na Discordzie</h3>
-        <ol>
-          <li>Dołącz na serwer Discord.</li>
-          <li>Wejdź w zakładkę <b>Usługi</b>.</li>
-          <li>Złóż tam zamówienie i wklej skopiowany opis.</li>
-        </ol>
-        <a class="btn dc dc-link" target="_blank" rel="noopener">Dołącz na Discord</a>
-        <a class="btn yt yt-link" target="_blank" rel="noopener"><b>▶</b> Kanał na YouTube</a>
-      </div>
     </div>
   </div>
 </section>
 
-<footer>© <span id="year"></span> Thinix · <a class="dc-link" target="_blank" rel="noopener">Discord</a> · <a class="yt-link" target="_blank" rel="noopener">YouTube</a></footer>
-<div class="toast" id="toast"></div>
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Thinix, pluginy Minecraft na zamówienie</span>
+    <nav aria-label="Linki"><a class="dc-link" target="_blank" rel="noopener">Discord</a><a class="yt-link" target="_blank" rel="noopener">YouTube</a></nav>
+  </div>
+</footer>
+
+<div class="notice" id="notice" role="status" aria-live="polite">
+  <div class="mctoast"><span class="slot">📋</span><div><small class="c-e" id="noticeT">Skopiowano!</small><b class="c-f" id="noticeS" style="font-size:16px">Wklej to na Discordzie w Usługach</b></div></div>
+</div>
 
 <script>
 // ====== USTAWIENIA: zmieniasz tylko to ======
 const CONFIG = {
   discord: "https://discord.gg/polishhub",              // zaproszenie na Discorda
   youtube: "https://www.youtube.com/@Thinix.Plugins",   // twój kanał
-  film: ""                                              // ID filmu do pokazania na stronie, czyli to po "watch?v=" (pusty = przycisk do kanału)
+  film: ""                                              // ID filmu do pokazania na stronie, czyli to po "watch?v=" (pusty = sam przycisk do kanału)
 };
 // ============================================
 
 const $ = id => document.getElementById(id);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("year").textContent = new Date().getFullYear();
-
-// linki
 document.querySelectorAll(".dc-link").forEach(a => a.href = CONFIG.discord);
 document.querySelectorAll(".yt-link").forEach(a => a.href = CONFIG.youtube);
 
-// film
 if (CONFIG.film) {
+  $("video").className = "video";
   $("video").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + CONFIG.film +
     '" title="Pluginy w akcji" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+}
+
+// tekst w kolorach Minecrafta: [["c","czerwony"],["7","szary"]]
+function mc(parts) {
+  const f = document.createDocumentFragment();
+  parts.forEach(([c, t]) => { const s = document.createElement("span"); s.className = "c-" + c; s.textContent = t; f.appendChild(s); });
+  return f;
+}
+
+// ---------- świat w tle (canvas) ----------
+const world = (() => {
+  const cv = $("world"), g = cv.getContext("2d"), W = 192, H = 120;
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")";
+
+  const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
+  const b = bg.getContext("2d");
+  const stops = [[0, "#150a31"], [.35, "#341858"], [.6, "#71306e"], [.8, "#c9566a"], [1, "#f29a5b"]].map(([p, c]) => [p, hex(c)]);
+  for (let y = 0; y < H; y += 4) {
+    const t = Math.min(1, y / (H * .82));
+    let i = 0; while (i < stops.length - 2 && t > stops[i + 1][0]) i++;
+    const [p0, c0] = stops[i], [p1, c1] = stops[i + 1];
+    b.fillStyle = mix(c0, c1, (t - p0) / (p1 - p0)); b.fillRect(0, y, W, 4);
+  }
+  b.fillStyle = "#ffcf6e"; b.fillRect(138, 56, 16, 16);
+  b.fillStyle = "#ffe9b8"; b.fillRect(142, 60, 8, 8);
+
+  const far = [];
+  for (let i = 0; i * 6 < W; i++) far.push(72 + Math.round((Math.sin(i * .3) * 7 + Math.sin(i * .11 + 1) * 6) / 4) * 4);
+  b.fillStyle = "#2b1745"; far.forEach((h, i) => b.fillRect(i * 6, h, 6, H - h));
+
+  const near = [];
+  for (let i = 0; i * 8 < W; i++) near.push(92 + Math.round((Math.sin(i * .5 + 2) * 5 + Math.sin(i * .17) * 4) / 4) * 4);
+  near.forEach((h, i) => {
+    const x = i * 8;
+    b.fillStyle = "#6a4528"; b.fillRect(x, h, 8, H - h);
+    b.fillStyle = "#57381f"; for (let k = 0; k < 6; k++) b.fillRect(x + Math.floor(rnd() * 8), h + 4 + Math.floor(rnd() * (H - h - 4)), 1, 1);
+    b.fillStyle = "#5c5c68"; b.fillRect(x, H - 9, 8, 9);
+    b.fillStyle = "#4b4b55"; for (let k = 0; k < 3; k++) b.fillRect(x + Math.floor(rnd() * 8), H - 8 + Math.floor(rnd() * 8), 1, 1);
+    b.fillStyle = "#4f9a34"; b.fillRect(x, h, 8, 3);
+    b.fillStyle = "#3e7f28"; b.fillRect(x, h + 3, 8, 1);
+  });
+  [2, 7, 12, 22].forEach(i => {
+    const x = i * 8, h = near[i];
+    b.fillStyle = "#5a3a1e"; b.fillRect(x + 3, h - 10, 2, 10);
+    b.fillStyle = "#2f6e2a"; b.fillRect(x - 1, h - 17, 10, 8);
+    b.fillStyle = "#3d8a35"; b.fillRect(x, h - 17, 4, 2); b.fillRect(x + 5, h - 14, 3, 2);
+  });
+
+  const CI = 17, CX = CI * 8 - 1, GY = near[CI];
+  const stars = Array.from({ length: 46 }, () => ({ x: Math.floor(rnd() * W), y: Math.floor(rnd() * 46), p: rnd() * 6 }));
+  const clouds = [{ x: 12, y: 16, w: 24 }, { x: 84, y: 9, w: 32 }, { x: 150, y: 24, w: 20 }];
+  let chest = null, parts = [], t = 0, raf = 0, last = 0, running = false;
+
+  function drawChest(x, y, chute) {
+    if (chute) {
+      for (let k = 0; k < 16; k++) { g.fillStyle = Math.floor(k / 4) % 2 ? "#f2f2f2" : "#e04848"; g.fillRect(x - 3 + k, y - 11, 1, 2); }
+      for (let k = 0; k < 10; k++) { g.fillStyle = Math.floor(k / 3) % 2 ? "#f2f2f2" : "#e04848"; g.fillRect(x + k, y - 13, 1, 2); }
+      g.fillStyle = "#e8e8e8"; g.fillRect(x - 2, y - 9, 1, 9); g.fillRect(x + 11, y - 9, 1, 9);
+    }
+    g.fillStyle = "#3b2412"; g.fillRect(x, y, 10, 8);
+    g.fillStyle = "#a8722f"; g.fillRect(x + 1, y + 1, 8, 6);
+    g.fillStyle = "#3b2412"; g.fillRect(x + 1, y + 3, 8, 1);
+    g.fillStyle = "#d0d0d0"; g.fillRect(x + 4, y + 3, 2, 2);
+  }
+
+  function draw() {
+    g.drawImage(bg, 0, 0);
+    stars.forEach(s => { g.fillStyle = "rgba(255,240,255," + (.3 + .7 * Math.abs(Math.sin(t * .02 + s.p))).toFixed(2) + ")"; g.fillRect(s.x, s.y, 1, 1); });
+    g.fillStyle = "rgba(255,225,255,.16)";
+    clouds.forEach(c => { g.fillRect(Math.round(c.x), c.y, c.w, 4); g.fillRect(Math.round(c.x) + 4, c.y - 3, c.w - 10, 3); });
+    parts.forEach(p => { g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); });
+    if (chest) drawChest(Math.round(chest.x + (chest.landed ? 0 : Math.sin(t * .05))), Math.round(chest.y), !chest.landed);
+  }
+
+  function step(d) {
+    t += d;
+    clouds.forEach(c => { c.x += .03 * d; if (c.x > W) c.x = -c.w; });
+    if (chest && !chest.landed) {
+      chest.y += .42 * d;
+      if (chest.y >= GY - 8) { chest.y = GY - 8; chest.landed = true; chest.beam = 420; }
+    }
+    if (chest && chest.landed && chest.beam > 0) {
+      chest.beam -= d;
+      if (Math.random() < .9) parts.push({ x: CX + 1 + Math.random() * 8, y: chest.y - 1, v: .3 + Math.random() * .5, l: 60 + Math.random() * 60, c: ["#ff5555", "#ffaa00", "#ffff55"][Math.floor(Math.random() * 3)] });
+    }
+    parts.forEach(p => { p.y -= p.v * d; p.l -= d; });
+    parts = parts.filter(p => p.l > 0 && p.y > 0);
+  }
+
+  function loop(now) {
+    const d = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now; step(d); draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  return {
+    drop() { chest = { x: CX, y: -24, landed: false, beam: 0 }; parts = []; },
+    reset() { chest = null; parts = []; },
+    still() { chest = { x: CX, y: GY - 8, landed: true, beam: 0 }; t = 40; draw(); },
+    run(v) {
+      if (v === running) return;
+      running = v;
+      if (v) { last = 0; raf = requestAnimationFrame(loop); } else { cancelAnimationFrame(raf); raf = 0; }
+    },
+    draw
+  };
+})();
+
+// ---------- HUD: czat, tytuł, actionbar ----------
+const chatEl = $("chat"), inEl = $("chatIn"), typedEl = $("typed"), barEl = $("actionbar"), titleEl = $("mcTitle");
+let active = false;
+
+async function wait(ms) {
+  let left = ms;
+  while (left > 0) { await new Promise(r => setTimeout(r, 50)); if (active) left -= 50; }
+}
+function say(parts) {
+  const d = document.createElement("div");
+  d.className = "line"; d.appendChild(mc(parts)); chatEl.appendChild(d);
+  while (chatEl.children.length > 7) chatEl.firstChild.remove();
+}
+async function type(text) {
+  typedEl.textContent = ""; inEl.classList.add("on"); await wait(350);
+  for (const ch of text) { typedEl.textContent += ch; await wait(60); }
+  await wait(450); inEl.classList.remove("on"); await wait(150);
+}
+async function title(t, s, ms) {
+  titleEl.querySelector(".t").textContent = t; titleEl.querySelector(".s").textContent = s;
+  titleEl.classList.add("on"); await wait(ms); titleEl.classList.remove("on"); await wait(400);
+}
+async function pvp() {
+  barEl.classList.add("on");
+  for (let s = 15; s >= 11; s--) {
+    barEl.replaceChildren(mc([["c", "Jesteś w PVP: "], ["f", s + "s"]]));
+    if (s === 13) say([["c", "[PVP] "], ["f", "Alex "], ["7", "wylogował się podczas walki i zginął."]]);
+    await wait(700);
+  }
+  barEl.replaceChildren(mc([["a", "Nie jesteś już w PVP"]]));
+  await wait(1300); barEl.classList.remove("on");
+}
+async function clearChat() {
+  [...chatEl.children].forEach(l => l.classList.add("gone"));
+  await wait(500); chatEl.replaceChildren();
+}
+
+async function play() {
+  for (;;) {
+    await title("Witaj na serwerze!", "Wpisz /help, żeby zobaczyć komendy", 2600);
+    await wait(400);
+    await type("/zrzut tutaj");
+    say([["c", "[ZRZUT] "], ["7", "Skrzynia spada na X: 1240 Z: -830"]]);
+    world.drop();
+    await wait(4300);
+    say([["c", "[ZRZUT] "], ["7", "Skrzynię otworzył "], ["e", "Steve"]]);
+    await wait(1500);
+    await type("/klan stworz THX Wojownicy");
+    say([["a", "Założono klan "], ["6", "[THX] "], ["a", "Wojownicy!"]]);
+    await wait(700);
+    say([["7", "Czat klanu: "], ["e", "/kc <wiadomość>"]]);
+    await wait(1600);
+    say([["d", "✦ Posąg stworzył broń: "], ["6", "Miecz Endu"]]);
+    await wait(1300);
+    await pvp();
+    await wait(500);
+    await type("/saldo");
+    say([["7", "Twoje saldo: "], ["6", "1 250,00 $"]]);
+    await wait(3800);
+    await clearChat(); world.reset();
+    await wait(700);
+  }
+}
+
+if (reduced) {
+  world.still();
+  say([["c", "[ZRZUT] "], ["7", "Skrzynia spada na X: 1240 Z: -830"]]);
+  say([["a", "Założono klan "], ["6", "[THX] "], ["a", "Wojownicy!"]]);
+  say([["d", "✦ Posąg stworzył broń: "], ["6", "Miecz Endu"]]);
+  say([["7", "Twoje saldo: "], ["6", "1 250,00 $"]]);
+  barEl.replaceChildren(mc([["c", "Jesteś w PVP: "], ["f", "15s"]])); barEl.classList.add("on");
 } else {
-  $("video").innerHTML = '<div class="soon"><span class="px">▶ YOUTUBE</span><p>Filmy z pluginami wrzucam na swój kanał.</p>' +
-    '<a class="btn yt" target="_blank" rel="noopener" href="' + CONFIG.youtube + '"><b>▶</b> Zobacz filmy</a></div>';
-  $("yt-row").style.display = "none";
+  world.draw();
+  let inView = true;
+  const sync = () => { active = inView && !document.hidden; world.run(active); };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe($("scene"));
+  }
+  document.addEventListener("visibilitychange", sync);
+  sync(); play();
 }
 
-function toast(t) {
-  const el = $("toast");
-  el.textContent = t;
-  el.classList.add("on");
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove("on"), 3000);
+// ---------- animacje przy przewijaniu ----------
+const reveals = document.querySelectorAll("[data-reveal]");
+reveals.forEach(el => el.querySelectorAll(".ri").forEach((c, i) => c.style.setProperty("--i", i)));
+if (reduced || !("IntersectionObserver" in window)) {
+  reveals.forEach(el => el.classList.add("shown"));
+} else {
+  const ro = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("shown"); ro.unobserve(e.target); }
+  }), { threshold: .2 });
+  reveals.forEach(el => ro.observe(el));
 }
 
+// ---------- formularz ----------
+function notice(t, s) {
+  $("noticeT").textContent = t; $("noticeS").textContent = s;
+  const n = $("notice"); n.classList.add("on");
+  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("on"), 3400);
+}
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; }
   catch (e) {
@@ -310,12 +618,12 @@ async function copy(text) {
     ta.remove(); return ok;
   }
 }
-
-function buildMessage() {
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
   const v = id => $(id).value.trim();
-  return [
+  const msg = [
     "Zamówienie pluginu",
-    "Nick / Discord: " + v("f-nick"),
+    "Nick na Discordzie: " + v("f-nick"),
     "Rodzaj: " + v("f-type"),
     "Wersja serwera: " + (v("f-ver") || "nie podano"),
     "Budżet: " + (v("f-budget") || "nie podano"),
@@ -323,15 +631,9 @@ function buildMessage() {
     "Opis:",
     v("f-desc")
   ].join("\n");
-}
-
-$("form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const msg = buildMessage();
-  $("out").textContent = msg;
-  $("out").style.display = "block";
+  $("out").textContent = msg; $("out").style.display = "block";
   const ok = await copy(msg);
-  toast(ok ? "Skopiowano! Wklej to na Discordzie w zakładce Usługi." : "Zaznacz tekst pod formularzem i skopiuj ręcznie.");
+  ok ? notice("Skopiowano!", "Wklej to na Discordzie w Usługach") : notice("Nie udało się skopiować", "Zaznacz tekst pod formularzem ręcznie");
 });
 </script>
 </body>
