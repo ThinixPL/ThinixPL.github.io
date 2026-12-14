@@ -91,10 +91,15 @@ h1{font-family:var(--pixel);font-weight:700;font-size:clamp(40px,5.4vw,66px);lin
 .mctitle.on{opacity:1;transform:none}
 .mctitle .t{font-size:clamp(20px,7.2cqi,48px);font-weight:700}
 .mctitle .s{font-size:clamp(11px,3.1cqi,20px);margin-top:.35em}
-.chat{position:absolute;left:2cqi;bottom:17cqi;width:64cqi;font-size:clamp(9px,2.9cqi,18px);display:flex;flex-direction:column;align-items:flex-start}
+.chat{position:absolute;left:2cqi;bottom:17cqi;width:64cqi;max-height:33cqi;overflow:hidden;font-size:clamp(9px,2.9cqi,18px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 .chat .line{background:rgba(0,0,0,.5);padding:.12em .45em;line-height:1.4;width:100%;animation:pop .18s ease-out}
 .chat .line.gone{opacity:0;transition:opacity .45s}
 @keyframes pop{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+.bossbar{position:absolute;top:2cqi;left:50%;width:50cqi;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}
+.bossbar.on{opacity:1}
+.bossbar .bn{font-size:clamp(8px,2.5cqi,16px);margin-bottom:.5cqi;white-space:nowrap}
+.bossbar .bb{height:1.3cqi;min-height:4px;background:var(--bg,#3a1046);box-shadow:0 0 0 .25cqi #000}
+.bossbar .bf{height:100%;width:100%;background:var(--fg,#c03cff);transition:width .6s linear;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(0,0,0,.35) calc(10% - 1px) 10%)}
 .actionbar{position:absolute;left:0;right:0;bottom:10.5cqi;text-align:center;font-size:clamp(9px,2.9cqi,18px);opacity:0;transition:opacity .25s}
 .actionbar.on{opacity:1}
 .hotbar{position:absolute;bottom:2cqi;left:50%;transform:translateX(-50%);display:flex;border:.4cqi solid #000;background:rgba(40,40,40,.55)}
@@ -106,7 +111,7 @@ h1{font-family:var(--pixel);font-weight:700;font-size:clamp(40px,5.4vw,66px);lin
 @keyframes blink{50%{opacity:0}}
 
 /* sekcje */
-section{padding:88px 0}
+section{padding:88px 0;overflow-x:clip}
 h2{font-family:var(--pixel);font-weight:700;font-size:clamp(32px,4.2vw,46px);line-height:1.08;color:#fff;text-shadow:.06em .06em 0 var(--purple-d)}
 .lead{color:var(--mute);font-size:17px;max-width:58ch;margin-top:12px}
 .head{margin-bottom:40px}
@@ -115,7 +120,16 @@ h2{font-family:var(--pixel);font-weight:700;font-size:clamp(32px,4.2vw,46px);lin
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
 .items h3{display:flex;align-items:center;gap:14px;font-family:var(--pixel);font-weight:600;font-size:21px;line-height:1.15;margin-bottom:12px}
 .items p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.items .tip-in{padding:18px}
+@media(max-width:520px){.items .tip-in{padding:16px}.items h3{font-size:19px}}
 .items .cmd{margin-top:12px;font-family:var(--pixel);font-size:15px;color:#9e94b4}
+
+/* filtr realizacji */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.filters .mcbtn{font-size:16px;padding:11px 16px}
+.filters .mcbtn[aria-pressed="true"]{background:#f0a000;color:#241400;text-shadow:1px 1px 0 rgba(255,255,255,.35);box-shadow:inset 3px 3px 0 #ffd060,inset -3px -3px 0 #a86a00}
+.items .tip[hidden]{display:none}
+.items .tip.pop{animation:pop .3s ease-out}
 
 /* film */
 #film{padding-top:0}
@@ -165,7 +179,14 @@ html.js [data-reveal].shown .ri{opacity:1;transform:none}
 .order .tip-in h3{font-family:var(--pixel);font-weight:600;font-size:24px;color:#fff;margin-bottom:14px}
 .order ol{margin:0 0 22px 20px;color:var(--mute);display:grid;gap:8px}
 .order ol b{color:#fff}
-.order .btns{display:grid;gap:12px}
+.ways{display:grid;gap:18px}
+.way{display:block;font-family:var(--pixel);font-size:15px;margin-bottom:4px}
+.order .tip-in p{color:var(--mute);margin-bottom:12px}
+.order .tip-in .mcbtn.dc{width:100%}
+.nick{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(0,0,0,.45);border:2px solid #000;padding:10px 12px;margin-bottom:12px}
+.nick span{font-family:var(--pixel);font-size:24px;font-weight:600}
+.nick .mcbtn{font-size:15px;padding:10px 14px}
+.order .tip-in p.hint{font-size:14px;margin-bottom:0}
 .book{position:relative;background:#f3e5c3;color:#2b1d0c;padding:30px 30px 26px;border:3px solid #2b1d0c;box-shadow:inset 0 0 0 7px #e5d09f,10px 10px 0 rgba(0,0,0,.4)}
 .book .pg{position:absolute;top:16px;right:22px;font-family:var(--pixel);font-size:14px;color:#6b5330}
 .book h3{font-family:var(--pixel);font-weight:700;font-size:26px;text-align:center;margin-bottom:6px}
@@ -216,7 +237,7 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
   <div class="wrap hero-grid">
     <div>
       <h1>Pluginy do Minecrafta pisane pod twój serwer</h1>
-      <p class="lead">Bronie, zrzuty, klany, rangi i eventy. Opisujesz pomysł, a ja piszę plugin, testuję go i oddaję gotowy plik .jar. Paper i Spigot, wersje 1.8–1.21+.</p>
+      <p class="lead">Bronie, bossy, zrzuty, klany, śluby i eventy. Opisujesz pomysł, a ja piszę plugin, testuję go i oddaję gotowy plik .jar. Paper i Spigot, wersje 1.8–1.21+.</p>
       <div class="cta">
         <a href="#zamow" class="mcbtn gold">Zamów plugin</a>
         <a href="#realizacje" class="mcbtn">Zobacz realizacje</a>
@@ -232,6 +253,7 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
     <div class="scene" id="scene" aria-label="Animacja: komendy pluginów na czacie Minecrafta" role="img">
       <canvas id="world" width="192" height="120"></canvas>
       <div class="hud" aria-hidden="true">
+        <div class="bossbar" id="bossbar"><div class="bn" id="bossName"></div><div class="bb"><div class="bf" id="bossFill"></div></div></div>
         <div class="mctitle" id="mcTitle"><div class="t c-6"></div><div class="s c-f"></div></div>
         <div class="chat" id="chat"></div>
         <div class="actionbar" id="actionbar"></div>
@@ -248,19 +270,39 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
       <h2>Co już zrobiłem</h2>
       <p class="lead">Wszystko poniżej działa na serwerze. Zrobię coś podobnego albo zupełnie nowego, pod twój pomysł.</p>
     </div>
+    <div class="filters" role="group" aria-label="Pokaż realizacje">
+      <button type="button" class="mcbtn" data-f="all" aria-pressed="true">Wszystko</button>
+      <button type="button" class="mcbtn" data-f="pvp" aria-pressed="false">PvP i eventy</button>
+      <button type="button" class="mcbtn" data-f="eko" aria-pressed="false">Nagrody i ekonomia</button>
+      <button type="button" class="mcbtn" data-f="swiat" aria-pressed="false">Gracze i świat</button>
+      <button type="button" class="mcbtn" data-f="admin" aria-pressed="false">Administracja</button>
+    </div>
     <div class="items">
-      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot glint">⚔️</span>Customowe bronie</h3><p>Bronie z własnymi teksturami i umiejętnościami. Gracz tworzy je przy posągu, mając wymagane przedmioty.</p></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot">📦</span>Zrzuty z łupami</h3><p>Skrzynie spadające co jakiś czas na mapie, z bossbarem, koordynatami i odliczaniem. Działają też w Endzie.</p><div class="cmd">/zrzut</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-d"><span class="slot">🛡️</span>Klany i wojny</h3><p>Klany z tagiem, czatem i własną działką. Lider może wyzwać inny klan na wojnę.</p><div class="cmd">/klan  /kc  /wojnaklanowa</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">👑</span>Rangi</h3><p>Rangi z gradientem w TAB-ie, na czacie i nad głową. Każda ranga ma swoje kity i komendy.</p><div class="cmd">/rangi  /kit</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">🏟️</span>Areny PvP</h3><p>Na arenie nie da się niszczyć bloków, a postawione pajęczyny, woda i lawa same znikają.</p></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">💰</span>Ekonomia</h3><p>Saldo, przelewy, dom aukcyjny, wymiana między graczami i zarabianie na łowieniu ryb.</p><div class="cmd">/saldo  /pay  /ah  /trade</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-b"><span class="slot">💎</span>Główki i sety</h3><p>Ukryte główki do znalezienia na mapie. Kto zbierze wszystkie, odbiera specjalny set.</p><div class="cmd">/glowki</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">💀</span>Antylogout</h3><p>Tryb walki z licznikiem nad hotbarem. Wyjście z serwera w trakcie walki kończy się śmiercią.</p><div class="cmd">Jesteś w PVP: 15s</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">🧱</span>Strefy i border</h3><p>Strefy bez obrażeń, PvP i mobów. Border stały albo kurczący się, z ostrzeżeniami i timerem.</p><div class="cmd">/border</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-e"><span class="slot">🧭</span>Teleporty</h3><p>Domy z limitem zależnym od rangi, losowy teleport, warpy i spawn, wszystko z efektami.</p><div class="cmd">/home  /tpa  /rtp  /warp</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-f"><span class="slot">📖</span>Spawn i interfejs</h3><p>Wieśniacy-przyciski, napisy w powietrzu, powitanie na ekranie, scoreboard i pomoc w formie książki.</p><div class="cmd">/help</div></div></div>
-      <div class="tip"><div class="tip-in"><h3 class="c-f"><span class="slot">🚨</span>Moderacja</h3><p>Zgłoszenia graczy, sprawdzanie na cheaty w strefie kontrolnej i ukrywanie komend przed graczami.</p><div class="cmd">/report  /sprawdz</div></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-d"><span class="slot">☠️</span>Bossy</h3><p>Trzy bossy: w Endzie, Netherze i na Overworldzie. Pasek życia na bossbarze, ataki specjalne i miniony. Nagrody dla top 3 graczy według zadanych obrażeń.</p><div class="cmd">/boss tp  /boss info</div></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-d"><span class="slot glint">⚔️</span>Customowe bronie</h3><p>Legendarne bronie z własnymi teksturami i umiejętnościami. Gracz tworzy je przy posągu z lewitującą bronią, mając wymagane przedmioty.</p></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-b"><span class="slot">⬆️</span>Ulepszanie broni</h3><p>Każda broń zbiera kille i co 2 zabójstwa graczy wbija poziom, aż do 10. Wyższy poziom to trochę mocniejsze ciosy, pasek w opisie i iskry przy trafieniu.</p><div class="cmd">Poziom 4 ■■■■□□□□□□</div></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-d"><span class="slot">🏆</span>Eventy</h3><p>Spleef, walka każdy na każdego, śnieżne sumo i polowanie na gracza. Zapisy na czacie, a wygrani dostają nagrody.</p><div class="cmd">/spleef  /walka</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-d"><span class="slot">🗝️</span>Skrzynie z kluczami</h3><p>Cztery rodzaje skrzyń z modelami 3D i kręcącym się kryształem. Losowanie z animacją, a pod lewym przyciskiem podgląd nagród.</p></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-d"><span class="slot">📦</span>Zrzuty z łupami</h3><p>Skrzynie spadające co jakiś czas na mapie, z bossbarem, koordynatami i odliczaniem. Działają też w Endzie.</p><div class="cmd">/zrzut</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-d"><span class="slot">🛡️</span>Klany i wojny</h3><p>Klany z tagiem i czatem. Działka z granicą z cząsteczek i ustawieniami w GUI. Lider może wyzwać inny klan na wojnę.</p><div class="cmd">/klan  /kc  /wojnaklanowa</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-d"><span class="slot">💍</span>Śluby</h3><p>Oświadczyny z klikanym TAK i NIE, ogłoszenie dla całego serwera i serduszko przy nicku. Małżonkowie teleportują się do siebie bez pytania, nie mają między sobą PvP i wysyłają sobie buziaki.</p><div class="cmd">/marry  /kiss</div></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-b"><span class="slot">❤️</span>Dusze i serca</h3><p>Zabójstwa dają dusze, a kolejne progi dają efekty. Z dusz craftujesz serce, które daje dodatkowe życie.</p><div class="cmd">/dusze</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-b"><span class="slot">💤</span>Strefa AFK</h3><p>Strefa o dowolnym kształcie, w której gracz dostaje XP co minutę. Licznik na actionbarze pokazuje, ile zostało.</p><div class="cmd">✦ Strefa AFK | +XP za 42 s</div></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-b"><span class="slot">🎯</span>Bounty i pojedynki</h3><p>Nagroda za głowę wybranego gracza i pojedynki 1v1, w których przegrany traci itemy.</p><div class="cmd">/bounty  /pojedynek</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-b"><span class="slot">🏅</span>Tokeny i osiągnięcia</h3><p>Tokeny za czas gry do wydania w sklepie, osiągnięcia z nagrodami i statystyki graczy, wszystko w GUI.</p><div class="cmd">/tokeny  /osiagniecia  /staty</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-b"><span class="slot">💰</span>Ekonomia</h3><p>Saldo, przelewy, dom aukcyjny, wymiana, skup u handlarzy, coinflip i zarabianie na łowieniu ryb.</p><div class="cmd">/saldo  /ah  /rynek  /coinflip</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-b"><span class="slot">👑</span>Rangi</h3><p>Rangi z gradientem w TAB-ie, na czacie i nad głową. Każda ma swoje kity i komendy, a vouchery na rangi wypadają ze skrzyń.</p><div class="cmd">/rangi  /kit</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-e"><span class="slot">📣</span>Bossbary i ogłoszenia</h3><p>Paski u góry ekranu z życiem bossa, odliczaniem zrzutu i reklamą sklepu, do tego ogłoszenia na czacie.</p></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-b"><span class="slot">🏟️</span>Areny PvP</h3><p>Na arenie nie da się niszczyć bloków, a postawione pajęczyny, woda i lawa same znikają.</p></div></div>
+      <div class="tip" data-cat="pvp"><div class="tip-in"><h3 class="c-e"><span class="slot">💀</span>Antylogout</h3><p>Tryb walki z licznikiem nad hotbarem. Wyjście z serwera w trakcie walki kończy się śmiercią.</p><div class="cmd">Jesteś w PVP: 15s</div></div></div>
+      <div class="tip" data-cat="eko"><div class="tip-in"><h3 class="c-b"><span class="slot">💎</span>Główki i sety</h3><p>Ukryte główki do znalezienia na mapie. Kto zbierze wszystkie, odbiera specjalny set.</p><div class="cmd">/glowki</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-e"><span class="slot">🧱</span>Strefy i border</h3><p>Strefy bez obrażeń, PvP i mobów. Border stały albo kurczący się, z ostrzeżeniami i timerem.</p><div class="cmd">/border</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-e"><span class="slot">🧭</span>Teleporty</h3><p>Domy z limitem zależnym od rangi, losowy teleport, warpy i spawn, wszystko z efektami.</p><div class="cmd">/home  /tpa  /rtp  /warp</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-f"><span class="slot">📖</span>Spawn i NPC</h3><p>Wieśniacy-przyciski, handlarze, posągi, napisy w powietrzu i powitanie na ekranie.</p><div class="cmd">/help</div></div></div>
+      <div class="tip" data-cat="swiat"><div class="tip-in"><h3 class="c-f"><span class="slot">📊</span>TAB i scoreboard</h3><p>TAB z logo i gradientami rang, scoreboard z kasą i czasem gry, własna ikonka serwera na liście.</p></div></div>
+      <div class="tip" data-cat="admin"><div class="tip-in"><h3 class="c-f"><span class="slot">🚨</span>Moderacja</h3><p>Zgłoszenia graczy i błędów, wiadomości do administracji, sprawdzanie na cheaty i vanish.</p><div class="cmd">/report  /bug  /helpop</div></div></div>
+      <div class="tip" data-cat="admin"><div class="tip-in"><h3 class="c-f"><span class="slot">🔐</span>Logowanie i ochrona IP</h3><p>Logowanie dla kont non-premium, limit kont i bany na połączenie. Plugin nie zapisuje adresów IP graczy, tylko zaszyfrowane odciski.</p><div class="cmd">/banip  /unbanip</div></div></div>
+      <div class="tip" data-cat="admin"><div class="tip-in"><h3 class="c-f"><span class="slot">🧩</span>Serwer i paczka</h3><p>Paczka tekstur wgrywana automatycznie, /skin dla kont non-premium, restart z odliczaniem i książka ze wszystkimi komendami.</p><div class="cmd">/skin</div></div></div>
     </div>
   </div>
 </section>
@@ -308,7 +350,7 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
       <h2>Jak wygląda zamówienie</h2>
     </div>
     <ol class="steps toasts" data-reveal>
-      <li class="ri"><div class="mctoast"><span class="slot">📝</span><div><small class="c-e">Krok 1</small><b class="c-f">Opisujesz</b></div></div><p>Na Discordzie w zakładce Usługi piszesz, czego potrzebujesz i na jakiej wersji jest serwer.</p></li>
+      <li class="ri"><div class="mctoast"><span class="slot">📝</span><div><small class="c-e">Krok 1</small><b class="c-f">Opisujesz</b></div></div><p>Na Discordzie, w zakładce Usługi albo w wiadomości do <b class="nick-t">thinixpl</b>, piszesz, czego potrzebujesz i na jakiej wersji jest serwer.</p></li>
       <li class="ri"><div class="mctoast"><span class="slot">💬</span><div><small class="c-e">Krok 2</small><b class="c-f">Wycena</b></div></div><p>Dostajesz cenę i termin. Za wycenę nic nie płacisz.</p></li>
       <li class="ri"><div class="mctoast"><span class="slot">🔨</span><div><small class="c-e">Krok 3</small><b class="c-f">Robię i testuję</b></div></div><p>Piszę plugin i sprawdzam go na serwerze testowym.</p></li>
       <li class="ri"><div class="mctoast"><span class="slot">📦</span><div><small class="c-e">Krok 4</small><b class="c-f">Odbierasz</b></div></div><p>Dostajesz gotowy plik .jar i 7 dni darmowych poprawek.</p></li>
@@ -320,21 +362,28 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
   <div class="wrap">
     <div class="head">
       <h2>Zamów plugin</h2>
-      <p class="lead">Zamówienia przyjmuję na Discordzie, w zakładce Usługi. Opis możesz przygotować w książce obok i od razu go tam wkleić.</p>
+      <p class="lead">Zamówienia przyjmuję na Discordzie, na jeden z dwóch sposobów. Opis możesz przygotować w książce obok i od razu go wkleić.</p>
     </div>
     <div class="order">
-      <div class="tip"><div class="tip-in">
-        <h3>Zamów na Discordzie</h3>
-        <ol>
-          <li>Dołącz na serwer Discord.</li>
-          <li>Otwórz zakładkę <b>Usługi</b>.</li>
-          <li>Złóż zamówienie i wklej opis z książki.</li>
-        </ol>
-        <div class="btns">
+      <div class="ways">
+        <div class="tip"><div class="tip-in">
+          <small class="way c-e">Sposób 1</small>
+          <h3>Zakładka Usługi na serwerze</h3>
+          <ol>
+            <li>Dołącz na serwer Discord.</li>
+            <li>Otwórz zakładkę <b>Usługi</b>.</li>
+            <li>Złóż zamówienie i wklej opis z książki.</li>
+          </ol>
           <a class="mcbtn dc dc-link" target="_blank" rel="noopener">Dołącz na Discord</a>
-          <a class="mcbtn yt-link" target="_blank" rel="noopener"><span class="yt">▶</span> Kanał na YouTube</a>
-        </div>
-      </div></div>
+        </div></div>
+        <div class="tip"><div class="tip-in">
+          <small class="way c-e">Sposób 2</small>
+          <h3>Prywatna wiadomość</h3>
+          <p>Napisz do mnie prywatnie na Discordzie. Mój nick:</p>
+          <div class="nick"><span class="c-b nick-t">thinixpl</span><button class="mcbtn" type="button" id="copyNick">Kopiuj nick</button></div>
+          <p class="hint">Dodaj mnie do znajomych albo znajdź mnie na liście osób na serwerze, a potem wyślij wiadomość z opisem.</p>
+        </div></div>
+      </div>
 
       <form class="book" id="form">
         <span class="pg">Strona 1 z 1</span>
@@ -383,6 +432,7 @@ footer{border-top:2px solid #000;padding:34px 0;color:var(--mute);font-size:14px
 const CONFIG = {
   discord: "https://discord.gg/polishhub",              // zaproszenie na Discorda
   youtube: "https://www.youtube.com/@Thinix.Plugins",   // twój kanał
+  discordNick: "thinixpl",                              // nick do prywatnych wiadomości
   film: ""                                              // ID filmu do pokazania na stronie, czyli to po "watch?v=" (pusty = sam przycisk do kanału)
 };
 // ============================================
@@ -392,6 +442,7 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("year").textContent = new Date().getFullYear();
 document.querySelectorAll(".dc-link").forEach(a => a.href = CONFIG.discord);
 document.querySelectorAll(".yt-link").forEach(a => a.href = CONFIG.youtube);
+document.querySelectorAll(".nick-t").forEach(el => el.textContent = CONFIG.discordNick);
 
 if (CONFIG.film) {
   $("video").className = "video";
@@ -509,6 +560,15 @@ const world = (() => {
 })();
 
 // ---------- HUD: czat, tytuł, actionbar ----------
+const bbEl = $("bossbar"), bbName = $("bossName"), bbFill = $("bossFill");
+function bossbar(parts, fg, bg, p) {
+  bbName.replaceChildren(mc(parts));
+  bbEl.style.setProperty("--fg", fg); bbEl.style.setProperty("--bg", bg);
+  bbFill.style.transition = "none"; bbFill.style.width = p * 100 + "%"; void bbFill.offsetWidth; bbFill.style.transition = "";
+  bbEl.classList.add("on");
+}
+const bossbarP = p => { bbFill.style.width = p * 100 + "%"; };
+const bossbarOff = () => bbEl.classList.remove("on");
 const chatEl = $("chat"), inEl = $("chatIn"), typedEl = $("typed"), barEl = $("actionbar"), titleEl = $("mcTitle");
 let active = false;
 
@@ -519,7 +579,7 @@ async function wait(ms) {
 function say(parts) {
   const d = document.createElement("div");
   d.className = "line"; d.appendChild(mc(parts)); chatEl.appendChild(d);
-  while (chatEl.children.length > 7) chatEl.firstChild.remove();
+  while (chatEl.children.length > 6) chatEl.firstChild.remove();
 }
 async function type(text) {
   typedEl.textContent = ""; inEl.classList.add("on"); await wait(350);
@@ -540,6 +600,15 @@ async function pvp() {
   barEl.replaceChildren(mc([["a", "Nie jesteś już w PVP"]]));
   await wait(1300); barEl.classList.remove("on");
 }
+async function afk() {
+  barEl.classList.add("on");
+  for (let s = 3; s >= 1; s--) {
+    barEl.replaceChildren(mc([["b", "✦ Strefa AFK "], ["7", "| +5 XP za "], ["f", s + " s"]]));
+    await wait(650);
+  }
+  barEl.replaceChildren(mc([["a", "+5 XP "], ["7", "| poziom "], ["a", "30"]]));
+  await wait(1200); barEl.classList.remove("on");
+}
 async function clearChat() {
   [...chatEl.children].forEach(l => l.classList.add("gone"));
   await wait(500); chatEl.replaceChildren();
@@ -551,22 +620,35 @@ async function play() {
     await wait(400);
     await type("/zrzut tutaj");
     say([["c", "[ZRZUT] "], ["7", "Skrzynia spada na X: 1240 Z: -830"]]);
+    bossbar([["c", "✦ ZRZUT ✦ "], ["f", "X: 1240 Z: -830"]], "#ff5555", "#4a1010", 1);
     world.drop();
-    await wait(4300);
+    for (let i = 1; i <= 5; i++) { await wait(860); bossbarP(1 - i * .05); }
+    bossbarOff();
     say([["c", "[ZRZUT] "], ["7", "Skrzynię otworzył "], ["e", "Steve"]]);
     await wait(1500);
     await type("/klan stworz THX Wojownicy");
     say([["a", "Założono klan "], ["6", "[THX] "], ["a", "Wojownicy!"]]);
     await wait(700);
     say([["7", "Czat klanu: "], ["e", "/kc <wiadomość>"]]);
-    await wait(1600);
+    await wait(1400);
+    await type("/marry Alex");
+    say([["d", "💍 ŚLUB » "], ["f", "Steve i Alex wzięli ślub! "], ["c", "❤❤❤"]]);
+    await wait(1800);
     say([["d", "✦ Posąg stworzył broń: "], ["6", "Miecz Endu"]]);
     await wait(1300);
     await pvp();
-    await wait(500);
+    await wait(400);
+    await afk();
+    await wait(300);
     await type("/saldo");
     say([["7", "Twoje saldo: "], ["6", "1 250,00 $"]]);
-    await wait(3800);
+    await wait(1600);
+    say([["d", "[BOSS] "], ["7", "Strażnik Endu się pojawił! Wpisz "], ["e", "/boss tp"]]);
+    bossbar([["d", "☠ STRAŻNIK ENDU ☠"]], "#c03cff", "#3a1046", 1);
+    for (const p of [.84, .67, .5, .33, .16, 0]) { await wait(750); bossbarP(p); }
+    await wait(500); bossbarOff();
+    say([["d", "[BOSS] "], ["a", "Pokonany! "], ["7", "Top 3 graczy dostaje nagrody."]]);
+    await wait(3600);
     await clearChat(); world.reset();
     await wait(700);
   }
@@ -579,6 +661,7 @@ if (reduced) {
   say([["d", "✦ Posąg stworzył broń: "], ["6", "Miecz Endu"]]);
   say([["7", "Twoje saldo: "], ["6", "1 250,00 $"]]);
   barEl.replaceChildren(mc([["c", "Jesteś w PVP: "], ["f", "15s"]])); barEl.classList.add("on");
+  bossbar([["d", "☠ STRAŻNIK ENDU ☠"]], "#c03cff", "#3a1046", .6);
 } else {
   world.draw();
   let inView = true;
@@ -601,6 +684,18 @@ if (reduced || !("IntersectionObserver" in window)) {
   }), { threshold: .2 });
   reveals.forEach(el => ro.observe(el));
 }
+
+// ---------- filtr realizacji ----------
+const fbtns = document.querySelectorAll(".filters button");
+fbtns.forEach(btn => btn.addEventListener("click", () => {
+  const f = btn.dataset.f;
+  fbtns.forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+  document.querySelectorAll(".items .tip").forEach(t => {
+    const show = f === "all" || t.dataset.cat === f;
+    t.hidden = !show;
+    if (show && !reduced) { t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
+  });
+}));
 
 // ---------- formularz ----------
 function notice(t, s) {
@@ -633,7 +728,10 @@ $("form").addEventListener("submit", async e => {
   ].join("\n");
   $("out").textContent = msg; $("out").style.display = "block";
   const ok = await copy(msg);
-  ok ? notice("Skopiowano!", "Wklej to na Discordzie w Usługach") : notice("Nie udało się skopiować", "Zaznacz tekst pod formularzem ręcznie");
+  ok ? notice("Skopiowano!", "Wklej to w Usługach albo w wiadomości do " + CONFIG.discordNick) : notice("Nie udało się skopiować", "Zaznacz tekst pod formularzem ręcznie");
+});
+$("copyNick").addEventListener("click", async () => {
+  (await copy(CONFIG.discordNick)) ? notice("Skopiowano nick", CONFIG.discordNick + " – wklej go na Discordzie") : notice("Mój nick na Discordzie", CONFIG.discordNick);
 });
 </script>
 </body>
